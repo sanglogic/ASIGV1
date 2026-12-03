@@ -64,7 +64,7 @@ struct KeyLoginView: View {
     @State private var inputKey: String = ""
     @State private var errorMessage: String = ""
     @State private var isChecking: Bool = false
-    private let keyEndpointURL = "https://sanglogic.github.io/ASIGV1/keys.json"
+    private let keyEndpointURL = "https://sanglogic.github.io/ASIGV1/key.json"
 
     var body: some View {
         VStack(spacing: 20) {

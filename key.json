@@ -1,0 +1,10 @@
+[
+  {
+    "code": "ASIG-VIP-2026",
+    "maxDevices": 1,
+    "usedDevices": [],
+    "status": "active",
+    "expiresAt": 1798915619736,
+    "remainingMs": 2592000000
+  }
+]

@@ -214,7 +214,18 @@
     const STORAGE_KEY = "asigprov1_keys_db";
     let currentFilter = "active";
     function getKeys() { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
-    function saveKeys(keys) { localStorage.setItem(STORAGE_KEY, JSON.stringify(keys)); }
+    function exportKeyJson(keys) {
+      const blob = new Blob([JSON.stringify(keys, null, 2) + "\n"], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "key.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function saveKeys(keys) { localStorage.setItem(STORAGE_KEY, JSON.stringify(keys)); exportKeyJson(keys); }
     function showMessage(text, type) {
       const box = document.getElementById("msg-box");
       box.textContent = text;
