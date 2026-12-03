@@ -1,0 +1,6 @@
+filedemo/Frameworks/UnityFramework.framework/UnityFramework filter=lfs diff=lfs merge=lfs -text
+filedemo/Data/Managed/Metadata/global-metadata.dat filter=lfs diff=lfs merge=lfs -text
+filedemo/Data/*.assets filter=lfs diff=lfs merge=lfs -text
+filedemo/Data/*.resS filter=lfs diff=lfs merge=lfs -text
+filedemo/Frameworks/**/*.dylib filter=lfs diff=lfs merge=lfs -text
+filedemo/Frameworks/**/*.framework/* filter=lfs diff=lfs merge=lfs -text
