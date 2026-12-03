@@ -1,5 +1,13 @@
 [
   {
+    "code": "vuthingat1971",
+    "maxDevices": 1,
+    "usedDevices": [],
+    "status": "active",
+    "expiresAt": 1798916683882,
+    "remainingMs": 2592000000
+  },
+  {
     "code": "ASIG-VIP-2026",
     "maxDevices": 1,
     "usedDevices": [],
