@@ -147,24 +147,43 @@ struct KeyLoginView: View {
         isChecking = true
         errorMessage = ""
 
-        URLSession.shared.dataTask(with: url) { data, _, _ in
+        var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        req.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        req.setValue("no-cache", forHTTPHeaderField: "Pragma")
+
+        URLSession.shared.dataTask(with: req) { data, resp, err in
             DispatchQueue.main.async {
                 isChecking = false
-                guard let data = data,
-                      let list = try? JSONDecoder().decode([KeyRecord].self, from: data) else {
-                    errorMessage = "key sai vui lòng thử lại!"
+                if let err = err {
+                    errorMessage = "Lỗi mạng: \(err.localizedDescription)"
+                    return
+                }
+                let statusCode = (resp as? HTTPURLResponse)?.statusCode ?? 0
+                guard statusCode == 200, let data = data else {
+                    errorMessage = "Lỗi tải key.json (HTTP \(statusCode))"
+                    return
+                }
+                guard let list = try? JSONDecoder().decode([KeyRecord].self, from: data) else {
+                    errorMessage = "Lỗi định dạng key.json"
                     return
                 }
                 let nowMs = Date().timeIntervalSince1970 * 1000.0
-                if list.contains(where: {
-                    $0.code.caseInsensitiveCompare(trimmed) == .orderedSame &&
-                    $0.status == "active" &&
-                    $0.expiresAt > nowMs
-                }) {
-                    isUnlocked = true
-                } else {
+                guard let matched = list.first(where: {
+                    $0.code.caseInsensitiveCompare(trimmed) == .orderedSame
+                }) else {
                     errorMessage = "key sai vui lòng thử lại!"
+                    return
                 }
+                guard matched.status == "active" else {
+                    errorMessage = "Key không hoạt động (\(matched.status))"
+                    return
+                }
+                guard matched.expiresAt > nowMs else {
+                    errorMessage = "Key đã hết hạn"
+                    return
+                }
+                errorMessage = ""
+                isUnlocked = true
             }
         }.resume()
     }
